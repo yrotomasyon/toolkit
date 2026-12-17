@@ -5,125 +5,235 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title></title>
+
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{
-  min-height:100vh;
-  background:rgb(144,51,115);
-  font-family:system-ui,sans-serif;
+* {
+  box-sizing: border-box;
 }
-#entry{
-  min-height:100vh;
-  display:grid;
-  place-items:center;
+
+html, body {
+  margin: 0;
+  min-height: 100%;
 }
-#entry input{
-  width:min(270px,calc(100vw - 48px));
-  height:46px;
-  padding:0 15px;
-  border:1px solid rgba(255,255,255,.6);
-  border-radius:9px;
-  background:rgba(255,255,255,.95);
-  color:#222;
-  font:inherit;
-  outline:none;
-  text-align:center;
+
+body {
+  min-height: 100vh;
+  background: rgb(144,51,115);
+  font-family: system-ui, sans-serif;
 }
-#entry input:focus{
-  border-color:#fff;
-  box-shadow:0 0 0 3px rgba(255,255,255,.24);
+
+/* PASSWORD SCREEN */
+
+#entry {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
 }
-#entry input.invalid{
-  border-color:#8a1024;
-  animation:shake .2s linear 2;
+
+#entry input {
+  width: min(270px,calc(100vw - 48px));
+  height: 46px;
+  padding: 0 15px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 9px;
+  background: rgba(255,255,255,.95);
+  color: #222;
+  font: inherit;
+  outline: none;
+  text-align: center;
 }
-@keyframes shake{
-  0%,100%{transform:translateX(0)}
-  50%{transform:translateX(5px)}
+
+#entry input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.24);
 }
-#app{
-  display:none;
-  min-height:100vh;
-  background:#f6f6f8;
-  color:#24212a;
+
+#entry input.invalid {
+  border-color: #8a1024;
+  animation: shake .2s linear 2;
 }
-header{
-  background:#903373;
-  color:white;
-  padding:22px 20px;
+
+@keyframes shake {
+  0%,100% { transform:translateX(0); }
+  50% { transform:translateX(5px); }
 }
-.header-inner{
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
+
+/* USER SELECTION */
+
+#userSelection[hidden] {
+  display: none;
 }
-header h1{font-size:22px;margin:0}
-header button{
-  border:1px solid #ffffff80;
-  background:transparent;
-  color:white;
-  border-radius:8px;
-  padding:9px 14px;
-  cursor:pointer;
+
+#userSelection {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
 }
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:22px 16px;
+
+#userSelection select,
+#userSelection button {
+  width: min(270px,calc(100vw - 48px));
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  font: inherit;
 }
-#search{
-  width:100%;
-  padding:14px;
-  border:1px solid #ddd;
-  border-radius:10px;
-  font:inherit;
-  margin-bottom:12px;
+
+#userSelection button {
+  background: white;
+  color: #903373;
+  cursor: pointer;
 }
-#count{color:#666;font-size:14px;margin-bottom:15px}
-#list{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-  gap:14px;
+
+/* CUSTOMER APPLICATION */
+
+#app {
+  display: none;
+  min-height: 100vh;
+  background: #f6f6f8;
+  color: #24212a;
 }
-.card{
-  background:white;
-  padding:18px;
-  border:1px solid #e5e5e5;
-  border-radius:12px;
-  box-shadow:0 2px 7px #00000008;
+
+header {
+  background: #903373;
+  color: white;
+  padding: 22px 20px;
 }
-.card h2{font-size:18px;margin:0 0 5px}
-.card .person{font-weight:600;margin-bottom:5px}
-.card .title{font-size:13px;color:#777;margin-bottom:12px}
-.card .detail{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
-.card a{color:#903373}
-.card .sector{
-  display:inline-block;
-  margin-top:12px;
-  padding:5px 9px;
-  background:#f5e9f0;
-  color:#813061;
-  border-radius:7px;
-  font-size:12px;
+
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
-#message{
-  display:none;
-  padding:20px;
-  text-align:center;
-  color:#777;
+
+header h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+header button {
+  border: 1px solid #ffffff80;
+  background: transparent;
+  color: white;
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px 16px;
+}
+
+#search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font: inherit;
+  margin-bottom: 12px;
+}
+
+#count {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+#list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+  gap: 14px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 2px 7px #00000008;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.card .person {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.card .title {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+.card .detail {
+  font-size: 14px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.card a {
+  color: #903373;
+}
+
+.card .sector {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 9px;
+  background: #f5e9f0;
+  color: #813061;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+#message {
+  display: none;
+  padding: 20px;
+  text-align: center;
+  color: #777;
 }
 </style>
 </head>
+
 <body>
 
+<!-- PASSWORD -->
+
 <form id="entry" autocomplete="off">
-  <input id="password" type="password"
-    aria-label="Şifre" autocomplete="off" required autofocus>
+  <input
+    id="password"
+    type="password"
+    aria-label="Şifre"
+    autocomplete="off"
+    required
+    autofocus
+  >
 </form>
+
+<!-- USER SELECTION -->
+
+<div id="userSelection" hidden>
+  <select id="userSelect" aria-label="Kullanıcı seç">
+    <option value="">Kullanıcı seç</option>
+  </select>
+
+  <button id="continueBtn" type="button">
+    Devam
+  </button>
+</div>
+
+<!-- CUSTOMER APPLICATION -->
 
 <div id="app">
   <header>
@@ -132,10 +242,15 @@ main{
       <button id="logout" type="button">Çıkış</button>
     </div>
   </header>
+
   <main>
-    <input id="search" type="search"
+    <input
+      id="search"
+      type="search"
       placeholder="Firma, kişi, il veya sektör ara..."
-      aria-label="Müşteri ara">
+      aria-label="Müşteri ara"
+    >
+
     <div id="count"></div>
     <div id="list"></div>
     <div id="message">Kayıt bulunamadı.</div>
@@ -148,129 +263,166 @@ main{
 
   const $ = id => document.getElementById(id);
   const encoder = new TextEncoder();
+
   let customers = [];
   let busy = false;
 
   function fromHex(hex) {
     return Uint8Array.from(
-      hex.match(/.{2}/g), x => parseInt(x,16)
+      hex.match(/.{2}/g),
+      x => parseInt(x,16)
     );
   }
 
   function fromBase64(text) {
-    return Uint8Array.from(atob(text), c => c.charCodeAt(0));
+    return Uint8Array.from(
+      atob(text),
+      c => c.charCodeAt(0)
+    );
   }
 
   async function passwordKey(password) {
     return crypto.subtle.importKey(
-      "raw",encoder.encode(password),
-      "PBKDF2",false,["deriveBits","deriveKey"]
+      "raw",
+      encoder.encode(password),
+      "PBKDF2",
+      false,
+      ["deriveBits","deriveKey"]
     );
   }
 
   async function verifyPassword(key) {
-    const response = await fetch("./pass.json",{cache:"no-store"});
-    if(!response.ok) throw Error("config");
+    const response = await fetch("./pass.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) throw Error("config");
 
     const cfg = await response.json();
-    if(
+
+    if (
       cfg.v !== 1 ||
       cfg.kdf !== "PBKDF2-SHA256" ||
       cfg.iterations !== 600000 ||
       !/^[0-9a-f]{32}$/i.test(cfg.salt) ||
       !/^[0-9a-f]{64}$/i.test(cfg.verifier)
-    ) throw Error("config");
+    ) {
+      throw Error("config");
+    }
 
     const bits = new Uint8Array(
       await crypto.subtle.deriveBits({
-        name:"PBKDF2",
-        salt:fromHex(cfg.salt),
-        iterations:cfg.iterations,
-        hash:"SHA-256"
-      },key,256)
+        name: "PBKDF2",
+        salt: fromHex(cfg.salt),
+        iterations: cfg.iterations,
+        hash: "SHA-256"
+      }, key, 256)
     );
 
     const expected = fromHex(cfg.verifier);
+
     let difference = 0;
 
-    for(let i=0;i<bits.length;i++){
-      difference |= bits[i]^expected[i];
+    for (let i = 0; i < bits.length; i++) {
+      difference |= bits[i] ^ expected[i];
     }
 
     return difference === 0;
   }
 
-  async function loadCustomers(key) {
-    const response = await fetch("./pineapple.enc",{cache:"no-store"});
-    if(!response.ok) throw Error("data");
+  async function loadEncryptedData(key, filename) {
+    const response = await fetch("./" + filename, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) throw Error("data");
 
     const payload = await response.json();
 
-    if(
+    if (
       payload.v !== 1 ||
       payload.kdf !== "PBKDF2-SHA256" ||
       payload.iterations !== 600000 ||
       payload.cipher !== "AES-256-GCM"
-    ) throw Error("format");
+    ) {
+      throw Error("format");
+    }
 
     const salt = fromBase64(payload.salt);
     const iv = fromBase64(payload.iv);
     const encrypted = fromBase64(payload.data);
 
-    if(salt.length !== 16 || iv.length !== 12){
+    if (salt.length !== 16 || iv.length !== 12) {
       throw Error("format");
     }
 
     const aesKey = await crypto.subtle.deriveKey({
-      name:"PBKDF2",
+      name: "PBKDF2",
       salt,
-      iterations:600000,
-      hash:"SHA-256"
-    },key,{name:"AES-GCM",length:256},false,["decrypt"]);
+      iterations: 600000,
+      hash: "SHA-256"
+    }, key, {
+      name: "AES-GCM",
+      length: 256
+    }, false, ["decrypt"]);
 
     const plain = await crypto.subtle.decrypt(
-      {name:"AES-GCM",iv},aesKey,encrypted
+      { name: "AES-GCM", iv },
+      aesKey,
+      encrypted
     );
 
-    const data = JSON.parse(new TextDecoder().decode(plain));
-
-    if(!Array.isArray(data)) throw Error("format");
-    return data;
+    return JSON.parse(new TextDecoder().decode(plain));
   }
 
-  function addText(parent,tag,text,className) {
+  function addText(parent, tag, text, className) {
     const el = document.createElement(tag);
-    if(className) el.className = className;
+
+    if (className) el.className = className;
+
     el.textContent = text || "";
     parent.appendChild(el);
+
     return el;
   }
 
-  function addLink(parent,label,value,href) {
-    if(!value) return;
+  function addLink(parent, label, value, href) {
+    if (!value) return;
+
     const row = document.createElement("div");
     row.className = "detail";
+
     row.append(document.createTextNode(label + ": "));
+
     const a = document.createElement("a");
     a.textContent = value;
     a.href = href;
+
     row.appendChild(a);
     parent.appendChild(row);
   }
 
   function render() {
-    const query = $("search").value.trim().toLocaleLowerCase("tr");
+    const query = $("search").value
+      .trim()
+      .toLocaleLowerCase("tr");
+
     const filtered = customers.filter(c =>
       [c.firma,c.kisi,c.il,c.ilce,c.sektor]
-        .some(v => String(v || "")
-          .toLocaleLowerCase("tr").includes(query))
+        .some(v =>
+          String(v || "")
+            .toLocaleLowerCase("tr")
+            .includes(query)
+        )
     );
 
     $("count").textContent = filtered.length + " kayıt";
     $("list").replaceChildren();
-    $("message").style.display = filtered.length ? "none" : "block";
 
-    for(const c of filtered){
+    $("message").style.display =
+      filtered.length ? "none" : "block";
+
+    for (const c of filtered) {
       const card = document.createElement("article");
       card.className = "card";
 
@@ -278,40 +430,65 @@ main{
       addText(card,"div",c.kisi,"person");
       addText(card,"div",c.unvan,"title");
 
-      addText(card,"div",
-        [c.ilce,c.il].filter(Boolean).join(" / "),"detail");
+      addText(
+        card,
+        "div",
+        [c.ilce,c.il].filter(Boolean).join(" / "),
+        "detail"
+      );
 
-      if(c.adres) addText(card,"div",c.adres,"detail");
+      if (c.adres) {
+        addText(card,"div",c.adres,"detail");
+      }
 
-      if(c.cepTelefonu){
+      if (c.cepTelefonu) {
         const phone = c.cepTelefonu.split("/")[0].trim();
-        addLink(card,"Cep",c.cepTelefonu,
-          "tel:" + phone.replace(/[^\d+]/g,""));
+
+        addLink(
+          card,
+          "Cep",
+          c.cepTelefonu,
+          "tel:" + phone.replace(/[^\d+]/g,"")
+        );
       }
 
-      if(c.sabitTelefon){
-        addLink(card,"Telefon",c.sabitTelefon,
-          "tel:" + c.sabitTelefon.replace(/[^\d+]/g,""));
+      if (c.sabitTelefon) {
+        addLink(
+          card,
+          "Telefon",
+          c.sabitTelefon,
+          "tel:" + c.sabitTelefon.replace(/[^\d+]/g,"")
+        );
       }
 
-      if(c.eposta){
-        addLink(card,"E-posta",c.eposta,
-          "mailto:" + c.eposta);
+      if (c.eposta) {
+        addLink(
+          card,
+          "E-posta",
+          c.eposta,
+          "mailto:" + c.eposta
+        );
       }
 
-      if(c.sektor) addText(card,"span",c.sektor,"sector");
+      if (c.sektor) {
+        addText(card,"span",c.sektor,"sector");
+      }
 
       $("list").appendChild(card);
     }
   }
 
-  $("entry").addEventListener("submit",async event => {
+  // PASSWORD LOGIN
+
+  $("entry").addEventListener("submit", async event => {
     event.preventDefault();
-    if(busy) return;
+
+    if (busy) return;
 
     const input = $("password");
     const password = input.value;
-    if(!password) return;
+
+    if (!password) return;
 
     busy = true;
     input.disabled = true;
@@ -319,19 +496,52 @@ main{
 
     try {
       const key = await passwordKey(password);
-      if(!await verifyPassword(key)) throw Error("password");
 
-      customers = await loadCustomers(key);
+      if (!await verifyPassword(key)) {
+        throw Error("password");
+      }
+
+      const [customerData,userData] = await Promise.all([
+        loadEncryptedData(key,"pineapple.enc"),
+        loadEncryptedData(key,"coconut.enc")
+      ]);
+
+      if (
+        !Array.isArray(customerData) ||
+        !Array.isArray(userData.users) ||
+        !userData.users.every(name => typeof name === "string")
+      ) {
+        throw Error("format");
+      }
+
+      customers = customerData;
+
+      const select = $("userSelect");
+      select.length = 1;
+
+      for (const name of userData.users) {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      }
+
+      const savedUser = sessionStorage.getItem("toolkitUser");
+
+      if (userData.users.includes(savedUser)) {
+        select.value = savedUser;
+      }
 
       $("entry").style.display = "none";
-      $("app").style.display = "block";
-      render();
+      $("userSelection").hidden = false;
 
-    } catch(error) {
+    } catch (error) {
       input.classList.remove("invalid");
       void input.offsetWidth;
       input.classList.add("invalid");
+
       console.error("Giriş veya veri çözme başarısız.");
+
     } finally {
       busy = false;
       input.disabled = false;
@@ -339,18 +549,46 @@ main{
     }
   });
 
-  $("search").addEventListener("input",render);
+  // USER SELECTION
 
-  $("logout").addEventListener("click",() => {
+  $("continueBtn").addEventListener("click", () => {
+    const selectedUser = $("userSelect").value;
+
+    if (!selectedUser) {
+      $("userSelect").focus();
+      return;
+    }
+
+    sessionStorage.setItem("toolkitUser", selectedUser);
+
+    $("userSelection").hidden = true;
+    $("app").style.display = "block";
+
+    render();
+  });
+
+  // CUSTOMER SEARCH
+
+  $("search").addEventListener("input", render);
+
+  // LOGOUT
+
+  $("logout").addEventListener("click", () => {
     customers = [];
+
     $("search").value = "";
     $("list").replaceChildren();
+
     $("app").style.display = "none";
+    $("userSelection").hidden = true;
     $("entry").style.display = "grid";
+
     $("password").value = "";
     $("password").focus();
   });
+
 })();
 </script>
+
 </body>
 </html>
