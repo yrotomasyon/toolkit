@@ -5,172 +5,352 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title></title>
-
 <style>
-  * {
-    box-sizing: border-box;
-  }
-
-  html, body {
-    margin: 0;
-    min-height: 100%;
-    height: 100%;
-  }
-
-  body {
-    background: rgb(144,51,115);
-    display: grid;
-    place-items: center;
-    font-family: system-ui, sans-serif;
-  }
-
-  form {
-    width: min(270px, calc(100vw - 48px));
-  }
-
-  input {
-    display: block;
-    width: 100%;
-    height: 46px;
-    padding: 0 15px;
-    border: 1px solid rgba(255,255,255,.6);
-    border-radius: 9px;
-    background: rgba(255,255,255,.95);
-    color: #222;
-    font: inherit;
-    outline: none;
-    text-align: center;
-  }
-
-  input:focus {
-    border-color: #fff;
-    box-shadow: 0 0 0 3px rgba(255,255,255,.24);
-  }
-
-  input.invalid {
-    border-color: #8a1024;
-    animation: shake .2s linear 2;
-  }
-
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    50% { transform: translateX(5px); }
-  }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100vh;
+  background:rgb(144,51,115);
+  font-family:system-ui,sans-serif;
+}
+#entry{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+}
+#entry input{
+  width:min(270px,calc(100vw - 48px));
+  height:46px;
+  padding:0 15px;
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:9px;
+  background:rgba(255,255,255,.95);
+  color:#222;
+  font:inherit;
+  outline:none;
+  text-align:center;
+}
+#entry input:focus{
+  border-color:#fff;
+  box-shadow:0 0 0 3px rgba(255,255,255,.24);
+}
+#entry input.invalid{
+  border-color:#8a1024;
+  animation:shake .2s linear 2;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(5px)}
+}
+#app{
+  display:none;
+  min-height:100vh;
+  background:#f6f6f8;
+  color:#24212a;
+}
+header{
+  background:#903373;
+  color:white;
+  padding:22px 20px;
+}
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+header h1{font-size:22px;margin:0}
+header button{
+  border:1px solid #ffffff80;
+  background:transparent;
+  color:white;
+  border-radius:8px;
+  padding:9px 14px;
+  cursor:pointer;
+}
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:22px 16px;
+}
+#search{
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font:inherit;
+  margin-bottom:12px;
+}
+#count{color:#666;font-size:14px;margin-bottom:15px}
+#list{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px;
+}
+.card{
+  background:white;
+  padding:18px;
+  border:1px solid #e5e5e5;
+  border-radius:12px;
+  box-shadow:0 2px 7px #00000008;
+}
+.card h2{font-size:18px;margin:0 0 5px}
+.card .person{font-weight:600;margin-bottom:5px}
+.card .title{font-size:13px;color:#777;margin-bottom:12px}
+.card .detail{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+.card a{color:#903373}
+.card .sector{
+  display:inline-block;
+  margin-top:12px;
+  padding:5px 9px;
+  background:#f5e9f0;
+  color:#813061;
+  border-radius:7px;
+  font-size:12px;
+}
+#message{
+  display:none;
+  padding:20px;
+  text-align:center;
+  color:#777;
+}
 </style>
 </head>
-
 <body>
 
 <form id="entry" autocomplete="off">
-  <input
-    id="password"
-    type="password"
-    aria-label="Şifre"
-    autocomplete="off"
-    required
-    autofocus
-  >
+  <input id="password" type="password"
+    aria-label="Şifre" autocomplete="off" required autofocus>
 </form>
+
+<div id="app">
+  <header>
+    <div class="header-inner">
+      <h1>Müşteri Portföyü</h1>
+      <button id="logout" type="button">Çıkış</button>
+    </div>
+  </header>
+  <main>
+    <input id="search" type="search"
+      placeholder="Firma, kişi, il veya sektör ara..."
+      aria-label="Müşteri ara">
+    <div id="count"></div>
+    <div id="list"></div>
+    <div id="message">Kayıt bulunamadı.</div>
+  </main>
+</div>
 
 <script>
 (() => {
-  'use strict';
+  "use strict";
 
-  const form = document.getElementById('entry');
-  const input = document.getElementById('password');
-
-  const hexToBytes = hex =>
-    new Uint8Array(
-      hex.match(/.{2}/g).map(x => parseInt(x, 16))
-    );
-
-  const bytesToHex = buffer =>
-    Array.from(
-      new Uint8Array(buffer),
-      b => b.toString(16).padStart(2, '0')
-    ).join('');
-
+  const $ = id => document.getElementById(id);
+  const encoder = new TextEncoder();
+  let customers = [];
   let busy = false;
 
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
+  function fromHex(hex) {
+    return Uint8Array.from(
+      hex.match(/.{2}/g), x => parseInt(x,16)
+    );
+  }
 
-    if (busy || !input.value) return;
+  function fromBase64(text) {
+    return Uint8Array.from(atob(text), c => c.charCodeAt(0));
+  }
+
+  async function passwordKey(password) {
+    return crypto.subtle.importKey(
+      "raw",encoder.encode(password),
+      "PBKDF2",false,["deriveBits","deriveKey"]
+    );
+  }
+
+  async function verifyPassword(key) {
+    const response = await fetch("./pass.json",{cache:"no-store"});
+    if(!response.ok) throw Error("config");
+
+    const cfg = await response.json();
+    if(
+      cfg.v !== 1 ||
+      cfg.kdf !== "PBKDF2-SHA256" ||
+      cfg.iterations !== 600000 ||
+      !/^[0-9a-f]{32}$/i.test(cfg.salt) ||
+      !/^[0-9a-f]{64}$/i.test(cfg.verifier)
+    ) throw Error("config");
+
+    const bits = new Uint8Array(
+      await crypto.subtle.deriveBits({
+        name:"PBKDF2",
+        salt:fromHex(cfg.salt),
+        iterations:cfg.iterations,
+        hash:"SHA-256"
+      },key,256)
+    );
+
+    const expected = fromHex(cfg.verifier);
+    let difference = 0;
+
+    for(let i=0;i<bits.length;i++){
+      difference |= bits[i]^expected[i];
+    }
+
+    return difference === 0;
+  }
+
+  async function loadCustomers(key) {
+    const response = await fetch("./pineapple.enc",{cache:"no-store"});
+    if(!response.ok) throw Error("data");
+
+    const payload = await response.json();
+
+    if(
+      payload.v !== 1 ||
+      payload.kdf !== "PBKDF2-SHA256" ||
+      payload.iterations !== 600000 ||
+      payload.cipher !== "AES-256-GCM"
+    ) throw Error("format");
+
+    const salt = fromBase64(payload.salt);
+    const iv = fromBase64(payload.iv);
+    const encrypted = fromBase64(payload.data);
+
+    if(salt.length !== 16 || iv.length !== 12){
+      throw Error("format");
+    }
+
+    const aesKey = await crypto.subtle.deriveKey({
+      name:"PBKDF2",
+      salt,
+      iterations:600000,
+      hash:"SHA-256"
+    },key,{name:"AES-GCM",length:256},false,["decrypt"]);
+
+    const plain = await crypto.subtle.decrypt(
+      {name:"AES-GCM",iv},aesKey,encrypted
+    );
+
+    const data = JSON.parse(new TextDecoder().decode(plain));
+
+    if(!Array.isArray(data)) throw Error("format");
+    return data;
+  }
+
+  function addText(parent,tag,text,className) {
+    const el = document.createElement(tag);
+    if(className) el.className = className;
+    el.textContent = text || "";
+    parent.appendChild(el);
+    return el;
+  }
+
+  function addLink(parent,label,value,href) {
+    if(!value) return;
+    const row = document.createElement("div");
+    row.className = "detail";
+    row.append(document.createTextNode(label + ": "));
+    const a = document.createElement("a");
+    a.textContent = value;
+    a.href = href;
+    row.appendChild(a);
+    parent.appendChild(row);
+  }
+
+  function render() {
+    const query = $("search").value.trim().toLocaleLowerCase("tr");
+    const filtered = customers.filter(c =>
+      [c.firma,c.kisi,c.il,c.ilce,c.sektor]
+        .some(v => String(v || "")
+          .toLocaleLowerCase("tr").includes(query))
+    );
+
+    $("count").textContent = filtered.length + " kayıt";
+    $("list").replaceChildren();
+    $("message").style.display = filtered.length ? "none" : "block";
+
+    for(const c of filtered){
+      const card = document.createElement("article");
+      card.className = "card";
+
+      addText(card,"h2",c.firma);
+      addText(card,"div",c.kisi,"person");
+      addText(card,"div",c.unvan,"title");
+
+      addText(card,"div",
+        [c.ilce,c.il].filter(Boolean).join(" / "),"detail");
+
+      if(c.adres) addText(card,"div",c.adres,"detail");
+
+      if(c.cepTelefonu){
+        const phone = c.cepTelefonu.split("/")[0].trim();
+        addLink(card,"Cep",c.cepTelefonu,
+          "tel:" + phone.replace(/[^\d+]/g,""));
+      }
+
+      if(c.sabitTelefon){
+        addLink(card,"Telefon",c.sabitTelefon,
+          "tel:" + c.sabitTelefon.replace(/[^\d+]/g,""));
+      }
+
+      if(c.eposta){
+        addLink(card,"E-posta",c.eposta,
+          "mailto:" + c.eposta);
+      }
+
+      if(c.sektor) addText(card,"span",c.sektor,"sector");
+
+      $("list").appendChild(card);
+    }
+  }
+
+  $("entry").addEventListener("submit",async event => {
+    event.preventDefault();
+    if(busy) return;
+
+    const input = $("password");
+    const password = input.value;
+    if(!password) return;
 
     busy = true;
     input.disabled = true;
-
-    const password = input.value;
-    input.value = '';
+    input.value = "";
 
     try {
-      const response = await fetch('./pass.json', {
-        cache: 'no-store'
-      });
+      const key = await passwordKey(password);
+      if(!await verifyPassword(key)) throw Error("password");
 
-      if (!response.ok) throw Error('config');
+      customers = await loadCustomers(key);
 
-      const cfg = await response.json();
+      $("entry").style.display = "none";
+      $("app").style.display = "block";
+      render();
 
-      if (
-        cfg.v !== 1 ||
-        cfg.kdf !== 'PBKDF2-SHA256' ||
-        cfg.iterations !== 600000 ||
-        !/^[0-9a-f]{32}$/i.test(cfg.salt) ||
-        !/^[0-9a-f]{64}$/i.test(cfg.verifier)
-      ) {
-        throw Error('config');
-      }
-
-      const key = await crypto.subtle.importKey(
-        'raw',
-        new TextEncoder().encode(password),
-        'PBKDF2',
-        false,
-        ['deriveBits']
-      );
-
-      const derived = await crypto.subtle.deriveBits(
-        {
-          name: 'PBKDF2',
-          salt: hexToBytes(cfg.salt),
-          iterations: cfg.iterations,
-          hash: 'SHA-256'
-        },
-        key,
-        256
-      );
-
-      const actual = hexToBytes(bytesToHex(derived));
-      const expected = hexToBytes(cfg.verifier);
-
-      let difference = 0;
-
-      for (let i = 0; i < actual.length; i++) {
-        difference |= actual[i] ^ expected[i];
-      }
-
-      if (difference !== 0) {
-        throw Error('invalid');
-      }
-
-      // Doğru parola.
-      // Ana menü sonraki aşamada eklenecek.
-      form.remove();
-
-    } catch (e) {
-      input.classList.remove('invalid');
+    } catch(error) {
+      input.classList.remove("invalid");
       void input.offsetWidth;
-      input.classList.add('invalid');
-
+      input.classList.add("invalid");
+      console.error("Giriş veya veri çözme başarısız.");
     } finally {
       busy = false;
       input.disabled = false;
       input.focus();
     }
   });
+
+  $("search").addEventListener("input",render);
+
+  $("logout").addEventListener("click",() => {
+    customers = [];
+    $("search").value = "";
+    $("list").replaceChildren();
+    $("app").style.display = "none";
+    $("entry").style.display = "grid";
+    $("password").value = "";
+    $("password").focus();
+  });
 })();
 </script>
-
 </body>
 </html>
