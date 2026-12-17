@@ -1,5 +1,28 @@
 <!doctype html><html lang="tr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title></title><style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font:15px system-ui,sans-serif;background:#903373;color:#28232a}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bd7da8;outline-offset:2px}#entry{min-height:100vh;display:grid;place-items:center}#password{width:min(270px,calc(100vw - 48px));height:46px;border:1px solid #ffffff99;border-radius:9px;background:#fff;color:#222;text-align:center;padding:0 15px;outline:none}#password.invalid{border:2px solid #7c1028;animation:shake .2s linear 2}@keyframes shake{50%{transform:translateX(5px)}}[hidden]{display:none!important}#userSelection{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#userSelection select,#userSelection button{width:min(270px,calc(100vw - 48px));padding:13px;border:0;border-radius:9px;background:#fff;color:#432039}#shell{min-height:100vh;background:#f7f5f7}.bar{background:#903373;color:white;padding:17px 18px}.bar-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.bar h1{font-size:20px;margin:0}.bar button{background:transparent;border:1px solid #ffffff99;color:white;border-radius:8px;padding:9px 12px}.bar .right{display:flex;gap:8px;align-items:center}.bar small{opacity:.85}main{max-width:1120px;margin:auto;padding:22px 16px 50px}.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.tool{background:#fff;border:1px solid #e5dfe5;border-radius:14px;text-align:left;padding:25px;min-height:145px;color:#332735;box-shadow:0 3px 12px #00000008}.tool strong{display:block;font-size:19px;margin-bottom:10px}.tool span{color:#776e77}.tool:not(:disabled):hover,.card:hover{border-color:#b879a4}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.section-head h2{margin:0;font-size:22px}.btn{border:1px solid #d7cad3;background:white;color:#713054;padding:10px 14px;border-radius:9px}.btn.primary{background:#903373;border-color:#903373;color:white}.btn.danger{color:#a02232;border-color:#dbaab0}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters input{flex:1 1 260px;min-width:0;padding:13px;border:1px solid #ddd;border-radius:10px}.muted{color:#766d76;font-size:14px;margin:12px 0}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.card{background:white;border:1px solid #e6e1e5;border-radius:12px;padding:18px;box-shadow:0 2px 8px #00000008;cursor:pointer;text-align:left;color:inherit;width:100%}.card h3{margin:0 0 6px;font-size:18px}.card .person{font-weight:600}.card .sub{color:#777;font-size:13px;margin:4px 0 12px}.card .line{font-size:14px;margin:7px 0;overflow-wrap:anywhere}.pill{display:inline-block;background:#f5e8f0;color:#79315d;padding:5px 9px;border-radius:7px;font-size:12px;margin-top:10px}.panel{background:white;border:1px solid #e6dfe5;border-radius:14px;padding:20px}.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.field label{display:block;color:#746a73;font-size:13px;margin-bottom:4px}.field div{overflow-wrap:anywhere;white-space:pre-wrap}.field a{color:#903373}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.form-grid label{display:block;font-size:13px;color:#5f5360}.form-grid input,.form-grid textarea{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #d5ccd4;border-radius:8px;color:#29232a}.form-grid textarea{min-height:80px;resize:vertical}.form-grid .wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{background:#fff5dc;border:1px solid #ebd8a0;padding:12px;border-radius:9px;color:#694d13;margin:12px 0}.empty{padding:30px;text-align:center;color:#777}.small{font-size:13px}
+
+/* Müşteri detaylarında uzun metinlerin taşmasını önle */
+.details {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 240px), 1fr)
+  );
+}
+
+.field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.field div,
+.field a {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
 </style></head><body>
 <form id="entry" autocomplete="off"><input id="password" type="password" aria-label="Şifre" autocomplete="off" required autofocus></form>
 <div id="userSelection" hidden><select id="userSelect" aria-label="Kullanıcı seç"><option value="">Kullanıcı seç</option></select><button type="button" id="continueBtn">Devam</button></div>
